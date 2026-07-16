@@ -1,0 +1,107 @@
+<div class="hero card">
+    <div>
+    <span class="eyebrow">AI Career Center</span>
+    <h2>Turn your portfolio into stronger content and next-step guidance.</h2>
+    <p>
+        Generate professional titles, project ideas, skill recommendations, course suggestions, and resume improvements
+        from the data already stored in your portfolio.
+    </p>
+    </div>
+</div>
+
+<div class="feature-container" *ngIf="activeFeature as feature">
+    <section class="card feature-card">
+    <div class="feature-top">
+        <div>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+        </div>
+        <button class="btn btn-primary" (click)="generate(feature)" [disabled]="loadingKey === feature.key">
+        {{ loadingKey === feature.key ? 'Generating...' : 'Generate' }}
+        </button>
+    </div>
+
+    <div class="form-group" *ngIf="feature.canAddNotes">
+        <label class="form-label">Optional notes</label>
+        <textarea
+        class="form-textarea"
+        [(ngModel)]="feature.notes"
+        [placeholder]="feature.placeholder || 'Add extra context for the AI...'"></textarea>
+    </div>
+
+    <div class="hint" *ngIf="feature.note">{{ feature.note }}</div>
+    <div class="state-message error" *ngIf="error" style="margin-top: 1rem;">{{ error }}</div>
+
+    <div class="result-shell" *ngIf="results[feature.key] as result">
+        <div class="result-section" *ngIf="result.title || result.description">
+        <h4>{{ result.title }}</h4>
+        <p>{{ result.description }}</p>
+        </div>
+
+        <div class="result-section" *ngIf="result.ideas?.length">
+        <h4>Project ideas</h4>
+        <div class="mini-card" *ngFor="let idea of result.ideas">
+            <strong>{{ idea.title }}</strong>
+            <p>{{ idea.description }}</p>
+            <small *ngIf="idea.whyItFits">{{ idea.whyItFits }}</small>
+            <div class="chips" *ngIf="idea.techStack?.length">
+            <span class="chip" *ngFor="let tech of idea.techStack">{{ tech }}</span>
+            </div>
+        </div>
+        </div>
+
+        <div class="result-section" *ngIf="result.prioritySkills?.length">
+        <h4>Skills to learn next</h4>
+        <div class="mini-card" *ngFor="let skill of result.prioritySkills">
+            <strong>{{ skill.name }}</strong>
+            <p>{{ skill.reason }}</p>
+            <small *ngIf="skill.level">{{ skill.level }}</small>
+        </div>
+        <div class="chips" *ngIf="result.roadmap?.length">
+            <span class="chip" *ngFor="let step of result.roadmap">{{ step }}</span>
+        </div>
+        </div>
+
+        <div class="result-section" *ngIf="result.courses?.length">
+        <h4>Recommended courses</h4>
+        <div class="mini-card" *ngFor="let course of result.courses">
+            <strong>{{ course.title }}</strong>
+            <p>{{ course.reason }}</p>
+            <small *ngIf="course.provider">{{ course.provider }}</small>
+            <div class="chips" *ngIf="course.topics?.length">
+            <span class="chip" *ngFor="let topic of course.topics">{{ topic }}</span>
+            </div>
+        </div>
+        </div>
+
+        <div class="result-section" *ngIf="result.headline || result.summary">
+        <h4>{{ result.headline }}</h4>
+        <p>{{ result.summary }}</p>
+        <div class="split-grid">
+            <div *ngIf="result.strengths?.length">
+            <h5>Strengths</h5>
+            <ul>
+                <li *ngFor="let item of result.strengths">{{ item }}</li>
+            </ul>
+            </div>
+            <div *ngIf="result.improvements?.length">
+            <h5>Improvements</h5>
+            <ul>
+                <li *ngFor="let item of result.improvements">{{ item }}</li>
+            </ul>
+            </div>
+        </div>
+        <div *ngIf="result.bulletPoints?.length">
+            <h5>Suggested bullet points</h5>
+            <ul>
+            <li *ngFor="let item of result.bulletPoints">{{ item }}</li>
+            </ul>
+        </div>
+        </div>
+    </div>
+    </section>
+</div>
+
+<div *ngIf="!activeFeature" class="card" style="text-align:center; padding: 3rem;">
+    <h3 style="color: var(--text-secondary);">Select an AI feature from the sidebar</h3>
+</div>

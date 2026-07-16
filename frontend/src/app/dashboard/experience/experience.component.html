@@ -1,0 +1,124 @@
+<div class="dashboard-header flex-between">
+    <div>
+    <h2>Manage Experience</h2>
+    <p class="subtext">Drag and drop rows to change display priority on your portfolio.</p>
+    </div>
+    <button class="btn btn-primary" (click)="openForm()">+ Add Experience</button>
+</div>
+
+<div class="card order-tip" *ngIf="isReordering">Saving new order...</div>
+
+<div class="card p-0">
+    <div class="table-responsive">
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>Order</th>
+            <th>Role & Company</th>
+            <th>Date</th>
+            <th>Location</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr
+            *ngFor="let e of experiences()"
+            draggable="true"
+            [class.dragging]="draggingId === e._id"
+            (dragstart)="onDragStart($event, e._id)"
+            (dragover)="onDragOver($event)"
+            (drop)="onDrop($event, e._id)"
+            (dragend)="onDragEnd()">
+            <td>{{ e.order }}</td>
+            <td>
+            <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
+            <strong>{{ e.role }}</strong><br>
+            <small class="text-muted">{{ e.company }}</small>
+            </td>
+            <td class="whitespace-nowrap">
+            {{ e.startDate | date:'MMM yyyy' }} - {{ e.current ? 'Present' : (e.endDate | date:'MMM yyyy') }}
+            </td>
+            <td>{{ e.location || 'N/A' }}</td>
+            <td>
+            <div class="actions">
+                <button class="action-btn edit" (click)="editExperience(e)">✏️</button>
+                <button class="action-btn delete" (click)="openDeleteConfirm(e._id)">🗑️</button>
+            </div>
+            </td>
+        </tr>
+        <tr *ngIf="experiences().length === 0">
+            <td colspan="5" class="text-center py-4 text-muted">No experience found. Add one!</td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="showForm">
+    <div class="modal-card" data-lenis-prevent>
+    <div class="modal-header">
+        <h3>{{ editingId ? 'Edit Experience' : 'New Experience' }}</h3>
+        <button class="close-btn" (click)="closeForm()">×</button>
+    </div>
+    <form (ngSubmit)="saveExperience()" #form="ngForm">
+        <div class="form-row">
+        <div class="form-group flex-1">
+            <label>Role *</label>
+            <input type="text" class="form-input" [(ngModel)]="formData.role" name="role" required>
+        </div>
+        <div class="form-group flex-1">
+            <label>Company *</label>
+            <input type="text" class="form-input" [(ngModel)]="formData.company" name="company" required>
+        </div>
+        </div>
+        
+        <div class="form-group">
+        <label>Location</label>
+        <input type="text" class="form-input" [(ngModel)]="formData.location" name="location">
+        </div>
+        
+        <div class="form-row">
+        <div class="form-group flex-1">
+            <label>Start Date *</label>
+            <input type="date" class="form-input" [(ngModel)]="formData.startDate" name="startDate" required>
+        </div>
+        <div class="form-group flex-1">
+            <label>End Date</label>
+            <input type="date" class="form-input" [(ngModel)]="formData.endDate" name="endDate" [disabled]="formData.current">
+        </div>
+        </div>
+        
+        <div class="form-group checkbox-group">
+        <label>
+            <input type="checkbox" [(ngModel)]="formData.current" name="current"> I currently work here
+        </label>
+        </div>
+        
+        <div class="form-group">
+        <label>Description</label>
+        <textarea class="form-textarea" [(ngModel)]="formData.description" name="description" rows="3"></textarea>
+        </div>
+        
+        <div class="form-group">
+        <label>Responsibilities (one per line)</label>
+        <textarea class="form-textarea" [(ngModel)]="respString" name="responsibilities" rows="4"></textarea>
+        </div>
+        
+        <div class="modal-footer">
+        <button type="button" class="btn btn-outline" (click)="closeForm()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid || isSaving">
+            {{ isSaving ? 'Saving...' : 'Save Experience' }}
+        </button>
+        </div>
+    </form>
+    </div>
+</div>
+
+<app-confirm-dialog
+  [isOpen]="isConfirmOpen"
+  title="Delete Experience"
+  message="Are you sure you want to delete this experience? This action cannot be undone."
+  (confirm)="confirmDelete()"
+  (cancel)="cancelDelete()">
+</app-confirm-dialog>

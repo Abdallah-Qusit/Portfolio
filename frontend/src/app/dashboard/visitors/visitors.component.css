@@ -1,0 +1,123 @@
+/* visitors.component.css — extends your existing global classes
+   (.flex-between, .subtext, .card, .btn, .p-0, .table-responsive,
+   .data-table, .badge, .text-muted, --text-secondary, --border-color,
+   --bg-primary, --success, --warning already defined globally) */
+
+   .data-table th,
+.data-table td {
+  padding: 20px 30px;
+  vertical-align: middle;
+  text-align: center;
+}
+
+   .table-scroll {
+  max-height: 500px;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+.country-scroll {
+  max-height: 500px;
+  overflow-y: auto;
+}
+.table-scroll::-webkit-scrollbar,
+.country-scroll::-webkit-scrollbar {
+  display: none;
+}
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-secondary);
+  z-index: 2;
+}
+.ua {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ua strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.ua small {
+  color: var(--text-secondary);
+  font-size: .8rem;
+}
+.order-tip.error-tip {
+  background: rgba(239, 68, 68, 0.08);
+  color: #ef4444;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.stat-card h3 { margin: 0; font-size: 1.75rem; }
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.icon-blue   { background: rgba(59, 130, 246, 0.12); }
+.icon-purple { background: rgba(139, 92, 246, 0.12); }
+.icon-green  { background: rgba(16, 185, 129, 0.12); }
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (max-width: 900px) {
+  .grid-layout { grid-template-columns: 1fr; }
+  .table-scroll,
+  .country-scroll {
+    max-height: 350px;
+  }
+}
+
+.panel-title {
+  font-weight: 600;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.state-block {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-secondary);
+}
+
+.mono { font-family: monospace; }
+.path-cell {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.country-list { padding: 0.5rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.country-row { display: flex; align-items: center; justify-content: space-between; }
+.flex-start { display: flex; align-items: center; gap: 0.75rem; }
+.rank-badge { background: var(--bg-primary); }
+
+.spin {
+  display: inline-block;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

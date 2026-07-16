@@ -1,0 +1,19 @@
+.flex-between { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.subtext { margin: 0.35rem 0 0; color: var(--text-secondary); font-size: 0.95rem; }
+.p-0 { padding: 0; }
+.table-responsive { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th, .data-table td { padding: 1rem 1.5rem; text-align: left; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+.data-table th { background: rgba(108, 99, 255, 0.02); color: var(--text-secondary); font-weight: 500; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+.data-table tbody tr:hover { background: rgba(0,0,0,0.01); }
+.data-table tbody tr.unread { background: rgba(108, 99, 255, 0.03); }
+.status { display: inline-flex; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; background: rgba(148, 163, 184, 0.1); color: var(--text-secondary); }
+.status.active { background: rgba(16, 185, 129, 0.1); color: var(--success); font-weight: 600; }
+.message-body { max-width: 300px; white-space: pre-wrap; font-size: 0.9rem; color: var(--text-secondary); }
+.whitespace-nowrap { white-space: nowrap; }
+.actions { display: flex; gap: 0.5rem; }
+.action-btn { background: none; border: none; cursor: pointer; padding: 0.25rem 0.5rem; border-radius: 4px; transition: background 0.2s; font-size: 1.1rem; }
+.action-btn:hover { background: var(--bg-primary); }
+.text-success { color: var(--success); }
+.text-center { text-align: center; } .py-4 { padding-top: 2rem; padding-bottom: 2rem; } .text-muted { color: var(--text-secondary); }
+ 

@@ -1,0 +1,10 @@
+.flex-between { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.subtext { margin: 0.35rem 0 0; color: var(--text-secondary); font-size: 0.95rem; }
+.state-message { padding: 1rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-color); color: var(--text-secondary); margin-bottom: 1.5rem; }
+.state-message.error { color: var(--danger); background: rgba(239, 68, 68, 0.06); }
+.form-row { display: flex; gap: 1rem; }
+.flex-1 { flex: 1; }
+.checkbox-group { margin-bottom: 1rem; }
+.form-footer { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); }
+.toast { padding: 0.5rem 1rem; border-radius: 8px; }
+.toast.success { background: rgba(16, 185, 129, 0.1); color: var(--success); }

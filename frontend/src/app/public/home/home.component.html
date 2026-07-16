@@ -1,0 +1,359 @@
+<app-navbar></app-navbar>
+
+<section id="hero" class="hero-section">
+  <div class="hero-3d">
+    <div class="iframe-container">
+      <div class="spline-placeholder" *ngIf="!isSplineReady()"></div>
+      <spline-viewer loading-anim-type="spinner-small-dark" url="https://prod.spline.design/SdPJsax9Xp2vsUjE/scene.splinecode"></spline-viewer>
+    </div>
+    <div class="hero-content-layer">
+      <div class="container hero-container">
+        <div class="hero-text">
+          <span class="hero-greeting" contact-heading>Hello, I'm</span>
+          <h1 class="hero-name gradient-text ">{{ profile()?.name || 'Developer' }}</h1>
+          <h2 class="hero-title" contact-heading>{{ profile()?.title || 'Full Stack Engineer' }}</h2>
+          <div class="work-status" [class.off]="!profile()?.openToWork">
+            {{ profile()?.openToWork ? 'Open for Work' : 'Not Open for Work' }}
+          </div>
+          <p class="hero-bio">{{ profile()?.bio || 'Building scalable applications.' }}</p>
+
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary" contact-heading>Get In Touch</a>
+            <button (click)="downloadCV()" class="btn btn-outline" contact-heading>Download CV</button>
+          </div>
+
+          <div class="hero-social" *ngIf="profile()?.socialLinks">
+            <a [href]="profile().socialLinks.github" target="_blank" *ngIf="profile().socialLinks.github">GitHub</a>
+            <a [href]="profile().socialLinks.linkedin" target="_blank" *ngIf="profile().socialLinks.linkedin">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════ BENTO SHOWCASE ══════════ -->
+<section class="bento-section">
+  <div class="container">
+    <div class="bento-grid">
+
+      <!-- METHODOLOGY -->
+      <div class="bento-card methodology card">
+        <h3 class="bento-title" contact-heading>Methodology</h3>
+        <p class="bento-sub">
+          Lightweight, iterative delivery. I keep clients close and
+          communication is never the bottleneck.
+        </p>
+        <div class="channel-grid">
+          <div class="channel-pill"><span>✉️</span>Email</div>
+          <div class="channel-pill"><span>🎥</span>Video</div>
+          <div class="channel-pill"><span>💬</span>Teams</div>
+          <div class="channel-pill"><span>💡</span>Slack</div>
+        </div>
+        <a href="#contact" class="btn btn-outline full-width" contact-heading>Request Channel</a>
+      </div>
+
+      <!-- RESULTS / SECURE / FAST -->
+      <div class="mid">
+
+        <div class="bento-card small-card results">
+          <div class="icon-badge blue">📊</div>
+          <div>
+            <h4 contact-heading>Results</h4>
+            <p>Systems that reveal what actually drives outcomes.</p>
+          </div>
+        </div>
+
+        <div class="bento-card small-card secure">
+          <div class="icon-badge green">🛡️</div>
+          <div>
+            <h4 contact-heading>Secure</h4>
+            <p>Enterprise-grade auth in every integration.</p>
+          </div>
+        </div>
+
+        <div class="bento-card small-card fast">
+          <div class="icon-badge yellow">⚡</div>
+          <div>
+            <h4 contact-heading>Fast</h4>
+            <p>Ships in weeks, not quarters.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKILLS — infinite marquee -->
+      <div class="bento-card skills-card card">
+        <h3 class="bento-title" contact-heading>Skills</h3>
+
+        <div class="marquee-wrap">
+          <div class="marquee-track">
+            <span class="skill-pill" *ngFor="let s of marqueeSkills">{{ s.name }}</span>
+          </div>
+        </div>
+        <div class="marquee-wrap reverse">
+          <div class="marquee-track slow">
+            <span class="skill-pill" *ngFor="let s of marqueeSkills">{{ s.name }}</span>
+          </div>
+        </div>
+        <div class="marquee-wrap">
+          <div class="marquee-track">
+            <span class="skill-pill" *ngFor="let s of marqueeSkillsReversed">{{ s.name }}</span>
+          </div>
+        </div>
+
+        <a href="#skills" class="link-btn">See full breakdown →</a>
+      </div>
+
+      <!-- EDUCATION — replaces the 1/4/24 hr trio -->
+      <div class="bento-card education-card card" *ngIf="educations().length > 0">
+        <div class="icon-badge purple">🎓</div>
+        <h4>{{ educations()[0].degree }}</h4>
+        <p class="edu-inst">{{ educations()[0].institution }}</p>
+        <p class="edu-card-meta" *ngIf="educations()[0].field">{{ educations()[0].field }}</p>
+        <p class="edu-card-meta" *ngIf="educations()[0].startDate || educations()[0].endDate">
+          {{ educations()[0].startDate | date:'yyyy' }} - {{ educations()[0].endDate ? (educations()[0].endDate | date:'yyyy') : 'Present' }}
+      </div>
+
+      <!-- LET'S WORK TOGETHER -->
+      <div class="bento-card work-card card">
+        <h3>Let's Work Together</h3>
+        <span class="work-label">Email</span>
+        <a [href]="'mailto:' + profile()?.email" class="work-email">{{ profile()?.email }}</a>
+      </div>
+
+      <!-- COURSES — GSAP ScrollTrigger pin + horizontal scroll -->
+      <div class="bento-card courses-card card" *ngIf="courses().length > 0">
+        <div class="courses-header">
+          <h3>Courses &amp; Certifications</h3>
+          <div class="courses-progress-bar">
+            <div class="courses-progress-fill" #progressFill></div>
+          </div>
+        </div>
+
+        <div class="scroll-wrapper" #coursesSection>
+          <div class="scroll-track" #scrollTrack>
+            <div class="course-item" *ngFor="let c of courses()">
+              <div class="icon-badge teal">{{ c.icon || '📘' }}</div>
+              <h4>{{ c.title }}</h4>
+              <p class="course-provider" *ngIf="c.provider">{{ c.provider }}</p>
+              <p>{{ c.description }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ══════════ /BENTO SHOWCASE ══════════ -->
+
+<section id="about" class="about-section section">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-image">
+        <img [src]="profile()?.avatar ? ('http://localhost:5000/' + profile().avatar) : 'assets/placeholder.jpg'" alt="Profile">
+      </div>
+      <div class="about-content">
+        <p>{{ profile()?.bio }}</p>
+        <div class="stats-grid">
+          <div class="stat-card card">
+            <h3>{{ projects().length }}+</h3>
+            <p>Projects</p>
+          </div>
+          <div class="stat-card card">
+            <h3>{{ experiences().length }}+</h3>
+            <p>Roles</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects-section section">
+  <div class="container">
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-subtitle">Some of my recent work</p>
+
+    <div class="projects-grid">
+      <div class="project-card card" *ngFor="let p of projects()">
+        <div class="project-image" *ngIf="p.image">
+          <img [src]="'http://localhost:5000/' + p.image" [alt]="p.title">
+        </div>
+        <div class="project-content">
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.shortDescription || p.description }}</p>
+          <div class="tech-tags">
+            <span class="tag" *ngFor="let tech of p.technologies">{{ tech }}</span>
+          </div>
+          <div class="project-links">
+            <a [href]="p.liveUrl" target="_blank" class="link-btn" *ngIf="p.liveUrl">Live Demo</a>
+            <a [href]="p.githubUrl" target="_blank" class="link-btn outline" *ngIf="p.githubUrl">Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="experience-section section">
+  <div class="container">
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item" *ngFor="let exp of experiences()">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content card">
+          <div class="timeline-date">
+            {{ exp.startDate | date:'MMM yyyy' }} - {{ exp.current ? 'Present' : (exp.endDate | date:'MMM yyyy') }}
+          </div>
+          <h3>{{ exp.role }}</h3>
+          <h4>{{ exp.company }}</h4>
+          <p>{{ exp.description }}</p>
+          <ul>
+            <li *ngFor="let resp of exp.responsibilities">{{ resp }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="skills" class="skills-section section">
+  <div class="container">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-category" *ngFor="let cat of ['Frontend', 'Backend', 'Database', 'Tools']">
+        <ng-container *ngIf="getSkillsByCategory(cat).length > 0">
+          <h3>{{ cat }}</h3>
+          <div class="skill-item" *ngFor="let skill of getSkillsByCategory(cat)">
+            <div class="skill-info">
+              <span>{{ skill.name }}</span>
+              <span>{{ skill.proficiency }}%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" [style.width]="skill.proficiency + '%'"></div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section section">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Left Column: Heading, Subtitle and Badges -->
+      <div class="contact-info">
+        <h2 class="contact-heading">FROM CONCEPT<br>TO PRODUCTION</h2>
+        <p class="contact-sub">
+          Turn your vision into reality with a partner who truly understands what your business needs.
+        </p>
+
+        <div class="contact-badges">
+          <!-- Email Badge -->
+          <div class="contact-badge" *ngIf="profile()?.email">
+            <div class="badge-left">
+              <div class="badge-icon-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <span class="badge-text">{{ profile().email }}</span>
+            </div>
+            <button class="badge-action-btn" (click)="copyEmail()" aria-label="Copy Email" type="button">
+              <span class="tooltip" [class.show]="emailCopied()">Copied!</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- LinkedIn Badge -->
+          <div class="contact-badge" *ngIf="profile()?.socialLinks?.linkedin">
+            <div class="badge-left">
+              <div class="badge-icon-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </div>
+              <span class="badge-text">{{ getLinkedInHandle() }}</span>
+            </div>
+            <a [href]="profile().socialLinks.linkedin" target="_blank" class="badge-action-link" aria-label="LinkedIn Profile">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+
+          <!-- GitHub Badge -->
+          <div class="contact-badge" *ngIf="profile()?.socialLinks?.github">
+            <div class="badge-left">
+              <div class="badge-icon-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+              </div>
+              <span class="badge-text">{{ getGitHubHandle() }}</span>
+            </div>
+            <a [href]="profile().socialLinks.github" target="_blank" class="badge-action-link" aria-label="GitHub Profile">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Form -->
+      <div class="contact-form">
+        <form (ngSubmit)="submitContact()" #form="ngForm">
+          <div class="form-group">
+            <label class="form-label" for="contact-name">Name</label>
+            <input type="text" id="contact-name" class="form-input" [(ngModel)]="contactForm.name" name="name" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-email">Email</label>
+            <input type="email" id="contact-email" class="form-input" [(ngModel)]="contactForm.email" name="email" required placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-subject">Subject</label>
+            <input
+              type="text"
+              id="contact-subject"
+              class="form-input"
+              [(ngModel)]="contactForm.subject"
+              name="subject"
+              required
+              placeholder="Project Inquiry">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-body">Message</label>
+            <textarea id="contact-body" class="form-textarea" [(ngModel)]="contactForm.body" name="body" required placeholder="Tell me about your project..."></textarea>
+          </div>
+          
+          <div class="submit-btn-wrap">
+            <div class="submit-btn-glow"></div>
+            <button type="submit" class="submit-btn" [disabled]="form.invalid || isSubmitting">
+              {{ isSubmitting ? 'SENDING...' : 'SEND A MESSAGE' }}
+            </button>
+          </div>
+          <div class="toast success" *ngIf="submitSuccess">Message sent successfully!</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-footer></app-footer>

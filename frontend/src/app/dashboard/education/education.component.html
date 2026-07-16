@@ -1,0 +1,177 @@
+<div class="dashboard-header flex-between">
+  <div>
+    <h2>Manage Education</h2>
+    <p class="subtext">
+      Update your primary education details.
+    </p>
+  </div>
+</div>
+
+<!-- Loading -->
+<div class="state-message" *ngIf="loading">
+  Loading education details...
+</div>
+
+<!-- Error -->
+<div class="state-message error" *ngIf="!loading && error">
+  {{ error }}
+</div>
+
+<!-- Content -->
+<div class="card" *ngIf="!loading">
+
+  <!-- Empty State -->
+  <div
+    *ngIf="!formData._id"
+    class="state-message"
+    style="
+      background: rgba(99,102,241,.08);
+      border-color: rgba(99,102,241,.15);
+      color: var(--accent);
+    "
+  >
+    <strong>No education data found.</strong><br />
+    Fill out the form below to add your education to your portfolio.
+  </div>
+
+  <form #form="ngForm" (ngSubmit)="saveEducation()">
+
+    <!-- Institution -->
+    <div class="form-row">
+
+      <div class="form-group flex-1">
+        <label>Institution *</label>
+
+        <input
+          type="text"
+          class="form-input"
+          name="institution"
+          [(ngModel)]="formData.institution"
+          required
+        >
+      </div>
+
+      <div class="form-group flex-1">
+        <label>Degree *</label>
+
+        <input
+          type="text"
+          class="form-input"
+          name="degree"
+          [(ngModel)]="formData.degree"
+          required
+        >
+      </div>
+
+    </div>
+
+    <!-- Field -->
+    <div class="form-row">
+
+      <div class="form-group flex-1">
+        <label>Field of Study</label>
+
+        <input
+          type="text"
+          class="form-input"
+          name="field"
+          [(ngModel)]="formData.field"
+        >
+      </div>
+
+      <div class="form-group flex-1">
+        <label>Grade</label>
+
+        <input
+          type="text"
+          class="form-input"
+          name="grade"
+          [(ngModel)]="formData.grade"
+        >
+      </div>
+
+    </div>
+
+    <!-- Dates -->
+    <div class="form-row">
+
+      <div class="form-group flex-1">
+        <label>Start Date *</label>
+
+        <input
+          type="date"
+          class="form-input"
+          name="startDate"
+          [(ngModel)]="formData.startDate"
+          required
+        >
+      </div>
+
+      <div class="form-group flex-1">
+        <label>End Date</label>
+
+        <input
+          type="date"
+          class="form-input"
+          name="endDate"
+          [(ngModel)]="formData.endDate"
+          [disabled]="formData.current"
+        >
+      </div>
+
+    </div>
+
+    <!-- Current -->
+    <div class="form-group checkbox-group">
+
+      <label>
+
+        <input
+          type="checkbox"
+          name="current"
+          [(ngModel)]="formData.current"
+        >
+
+        I am currently studying here
+
+      </label>
+
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+
+      <label>Description</label>
+
+      <textarea
+        class="form-textarea"
+        rows="4"
+        name="description"
+        [(ngModel)]="formData.description"
+      ></textarea>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="form-footer">
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="form.invalid || isSaving"
+      >
+        {{ isSaving ? 'Saving...' : 'Save Education' }}
+      </button>
+
+      <div
+        class="toast success"
+        *ngIf="showSuccess"
+      >
+        Saved successfully!
+      </div>
+
+    </div>
+
+  </form>
+
+</div>

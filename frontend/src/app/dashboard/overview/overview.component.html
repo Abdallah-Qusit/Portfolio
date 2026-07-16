@@ -1,0 +1,384 @@
+<div class="dashboard-header">
+  <h2>Dashboard Overview</h2>
+</div>
+
+@if (loading()) {
+
+<div class="state-message">
+  Loading statistics...
+</div>
+} @else {
+
+@if (stats(); as stats) {
+<div class="stats-grid">
+  <div class="stat-card card">
+    <div class="icon">👥</div>
+    <div class="data">
+      <h3>{{ stats.uniqueVisitors }}</h3>
+      <p>Total Visitors</p>
+    </div>
+  </div>
+
+  <div class="stat-card card">
+    <div class="icon">📁</div>
+    <div class="data">
+      <h3>{{ stats.totalProjects }}</h3>
+      <p>Projects</p>
+    </div>
+  </div>
+
+  <div class="stat-card card">
+    <div class="icon">✉️</div>
+    <div class="data">
+      <h3>{{ stats.totalMessages }}</h3>
+      <p>Messages</p>
+    </div>
+  </div>
+
+  <div class="stat-card card">
+    <div class="icon">⚡</div>
+    <div class="data">
+      <h3>{{ stats.totalSkills }}</h3>
+      <p>Skills</p>
+    </div>
+  </div>
+
+</div>
+
+}
+
+}
+
+<!-- ========================= -->
+<!-- Profile -->
+<!-- ========================= -->
+
+<div class="dashboard-header" style="margin-top:3rem;">
+  <h2>Profile Settings</h2>
+  <p class="subtext">
+    Manage your personal information, links and resume.
+  </p>
+</div>
+
+@if(profileLoading()){
+
+<div class="state-message">
+  Loading profile...
+</div>
+
+}
+
+@if(error()){
+
+<div class="state-message error">
+  {{ error() }}
+</div>
+
+}
+
+@if(!profileLoading() && profile(); as profile){
+
+<div class="card">
+
+  <div
+    class="work-toggle"
+    style="
+      margin-bottom:2rem;
+      border-bottom:1px solid var(--border-color);
+      padding-bottom:1.5rem;
+    ">
+
+    <div>
+
+      <h3 style="margin:0 0 .25rem;">
+        Availability
+      </h3>
+
+      <p style="margin:0;color:var(--text-secondary);">
+
+        Current status:
+
+        <strong
+          [class.open]="profile.openToWork"
+          [class.closed]="!profile.openToWork">
+
+          {{ profile.openToWork ? 'Open for Work' : 'Not Open for Work' }}
+
+        </strong>
+
+      </p>
+
+    </div>
+
+    <button
+      class="toggle-btn"
+      [class.on]="profile.openToWork"
+      [disabled]="toggleSaving()"
+      (click)="toggleOpenToWork()">
+
+      {{ toggleSaving()
+          ? 'Saving...'
+          : (profile.openToWork ? 'Turn Off' : 'Turn On')
+      }}
+
+    </button>
+
+  </div>
+
+  <!-- ================= -->
+  <!-- FORM -->
+  <!-- ================= -->
+
+  <form
+    [formGroup]="profileForm"
+    (ngSubmit)="saveProfile()">
+
+    <div class="form-row">
+
+      <div class="form-group flex-1">
+
+        <label>Full Name *</label>
+
+        <input
+          class="form-input"
+          type="text"
+          formControlName="name">
+
+      </div>
+
+      <div class="form-group flex-1">
+
+        <label>Professional Title</label>
+
+        <input
+          class="form-input"
+          type="text"
+          formControlName="title">
+
+      </div>
+
+    </div>
+
+    <div class="form-row">
+
+      <div class="form-group flex-1">
+
+        <label>Email</label>
+
+        <input
+          class="form-input"
+          type="email"
+          formControlName="email">
+
+        <small class="text-muted">
+
+          Contact email is read only.
+
+        </small>
+
+      </div>
+
+      <div class="form-group flex-1">
+
+        <label>Location</label>
+
+        <input
+          class="form-input"
+          type="text"
+          formControlName="location">
+
+      </div>
+
+    </div>
+
+    <div class="form-group">
+
+      <label>Bio</label>
+
+      <textarea
+        class="form-textarea"
+        rows="3"
+        formControlName="bio">
+      </textarea>
+
+    </div>
+
+    <h3 style="margin:2rem 0 1rem;">
+      Social Links
+    </h3>
+
+    <div class="form-row">
+
+      <div class="form-group flex-1">
+
+        <label>GitHub URL</label>
+
+        <input
+          class="form-input"
+          type="url"
+          formControlName="github">
+
+      </div>
+
+      <div class="form-group flex-1">
+
+        <label>LinkedIn URL</label>
+
+        <input
+          class="form-input"
+          type="url"
+          formControlName="linkedin">
+
+      </div>
+
+    </div>
+
+    <div
+      class="form-footer"
+      style="
+        display:flex;
+        gap:1rem;
+        align-items:center;
+        margin-top:1.5rem;
+        padding-top:1.5rem;
+        border-top:1px solid var(--border-color);
+      ">
+
+      <button
+        class="btn btn-primary"
+        type="submit"
+        [disabled]="profileForm.invalid || isSaving()">
+
+        {{ isSaving()
+            ? 'Saving...'
+            : 'Save Profile Changes'
+        }}
+
+      </button>
+
+      @if(showSuccess()){
+
+      <span class="toast success">
+
+        Profile saved successfully!
+
+      </span>
+
+      }
+
+    </div>
+
+  </form>
+
+</div>
+
+<!-- ========================= -->
+<!-- Uploads -->
+<!-- ========================= -->
+
+<div class="file-uploads-grid">
+
+  <div class="card">
+
+    <h3>Profile Picture</h3>
+
+    <p class="text-muted" style="margin-bottom:1rem;">
+      Upload a new avatar.
+    </p>
+
+    <div
+      style="
+        display:flex;
+        align-items:center;
+        gap:1rem;
+      ">
+
+      <img
+        [src]="profile.avatar
+          ? 'http://localhost:5000/' + profile.avatar
+          : 'assets/placeholder.jpg'"
+        alt="Avatar"
+        width="60"
+        height="60"
+        style="border-radius:50%;object-fit:cover;">
+
+      <input
+        type="file"
+        accept="image/*"
+        (change)="uploadAvatar($event)">
+
+    </div>
+
+    @if(avatarSuccess()){
+
+    <p
+      class="text-success"
+      style="margin-top:.5rem;">
+
+      Avatar updated!
+
+    </p>
+
+    }
+
+  </div>
+
+  <div class="card">
+
+    <h3>Resume / CV</h3>
+
+    <p class="text-muted" style="margin-bottom:1rem;">
+      Upload your latest resume.
+    </p>
+
+    <div
+      style="
+        display:flex;
+        align-items:center;
+        gap:1rem;
+      ">
+
+      @if(profile.cvPath){
+
+      <a
+        href="http://localhost:5000/api/cv/download"
+        target="_blank">
+
+        Current CV
+
+      </a>
+
+      } @else {
+
+      <span class="text-muted">
+
+        No CV uploaded.
+
+      </span>
+
+      }
+
+      <input
+        type="file"
+        accept=".pdf"
+        (change)="uploadCV($event)">
+
+    </div>
+
+    @if(cvSuccess()){
+
+    <p
+      class="text-success"
+      style="margin-top:.5rem;">
+
+      CV updated!
+
+    </p>
+
+    }
+
+  </div>
+
+</div>
+
+}

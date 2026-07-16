@@ -1,0 +1,102 @@
+<!-- visitors.component.html -->
+<div class="dashboard-header flex-between">
+  <div>
+    <h2>Visitor Analytics</h2>
+    <p class="subtext">Track and monitor your website traffic.</p>
+  </div>
+  <button class="btn btn-primary" (click)="loadData()" [disabled]="isLoading()">
+    <span [class.spin]="isLoading()">⟳</span> Refresh
+  </button>
+</div>
+
+<div class="card order-tip error-tip" *ngIf="error()">⚠ {{ error() }}</div>
+
+<div class="stats-grid">
+  <div class="card stat-card">
+    <div class="stat-icon icon-blue">👤</div>
+    <div>
+      <h3>{{ overview().uniqueVisitors || 0 }}</h3>
+      <p class="subtext">Unique Visitors</p>
+    </div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-icon icon-purple">👁</div>
+    <div>
+      <h3>{{ overview().totalVisitors || 0 }}</h3>
+      <p class="subtext">Total Visits</p>
+    </div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-icon icon-green">📅</div>
+    <div>
+      <h3>{{ overview().visitorsToday || 0 }}</h3>
+      <p class="subtext">Visitors Today</p>
+    </div>
+  </div>
+</div>
+
+<div class="grid-layout">
+  <div class="card p-0" data-lenis-prevent>
+    <div class="panel-title">Recent Activity</div>
+
+    <div class="state-block" *ngIf="isLoading()">Loading analytics...</div>
+    <div class="state-block" *ngIf="!isLoading() && !error() && recentVisitors().length === 0">
+      No visitors recorded yet.
+    </div>
+
+    <div class="table-scroll" *ngIf="!isLoading() && recentVisitors().length > 0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>IP Address</th>
+            <th>Country</th>
+            <th>City</th>
+            <th>Path</th>
+            <th>User Agent</th>
+            <th>Referer</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let v of recentVisitors()">
+            <td class="mono">{{ v.ip }}</td>
+            <td>{{ v.country || 'Unknown' }}</td>
+            <td>{{ v.city || 'Unknown' }}</td>
+            <td class="path-cell" [title]="v.path">{{ v.path }}</td>
+            <td>
+              <div class="ua">
+                <strong>{{ getUserAgentInfo(v.userAgent).device }}</strong>
+                <small>
+                  {{ getUserAgentInfo(v.userAgent).os }}
+                </small>
+              </div>
+            </td>
+            <td>{{ v.referer || 'Unknown' }}</td>
+            <td>{{ v.timestamp | date:'short' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card p-0" data-lenis-prevent>
+    <div class="panel-title">Top Locations</div>
+
+    <div class="state-block" *ngIf="isLoading()">Loading...</div>
+    <div class="state-block" *ngIf="!isLoading() && !error() && countries().length === 0">
+      No location data yet.
+    </div>
+
+    <div class="country-scroll" *ngIf="!isLoading() && countries().length > 0">
+       <div class="country-list">
+         <div class="country-row" *ngFor="let c of countries(); let i = index">
+           <div class="flex-start">
+             <span class="badge rank-badge">{{ i + 1 }}</span>
+             <span>{{ c._id || 'Unknown' }}</span>
+           </div>
+           <strong>{{ c.count }}</strong>
+         </div>
+       </div> 
+    </div>
+  </div>
+</div>

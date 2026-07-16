@@ -1,0 +1,83 @@
+<div class="login-page">
+
+  <!-- Spline Background -->
+  <div class="login-bg">
+
+    <div
+      class="spline-placeholder"
+      *ngIf="!isSplineReady()">
+    </div>
+
+    <spline-viewer
+      loading-anim-type="spinner-big-dark"
+      url="https://prod.spline.design/dzZXrS6na8kDWNj0/scene.splinecode">
+    </spline-viewer>
+
+  </div>
+
+  <!-- Overlay -->
+  <div class="login-overlay"></div>
+
+  <!-- Content -->
+  <div class="login-content">
+
+    <div class="login-wrapper">
+        
+        <div class="login-card">
+          <h1 class="gradient-text">
+            Welcome Back
+          </h1>
+    
+          <p class="login-description">
+            Sign in to manage projects, skills, experiences and portfolio content
+            from one dashboard.
+          </p>
+
+        <form (ngSubmit)="login()" #form="ngForm">
+
+          <div class="form-group">
+            <label>Email</label>
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              [(ngModel)]="credentials.email"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              [(ngModel)]="credentials.password"
+              required>
+          </div>
+
+          <div
+            class="error-msg"
+            *ngIf="error">
+            {{ error }}
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="form.invalid || isLoading">
+
+            {{ isLoading ? 'Logging in...' : 'Login' }}
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

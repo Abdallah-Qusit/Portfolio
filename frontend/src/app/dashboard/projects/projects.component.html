@@ -1,0 +1,127 @@
+<div class="dashboard-header flex-between">
+    <div>
+    <h2>Manage Projects</h2>
+    <p class="subtext">Drag and drop rows to change display priority on your portfolio.</p>
+    </div>
+    <button class="btn btn-primary" (click)="openForm()">+ Add Project</button>
+</div>
+
+<div class="card order-tip" *ngIf="isReordering">Saving new order...</div>
+
+<div class="card p-0">
+    <div class="table-responsive">
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>Order</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Featured</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr
+            *ngFor="let p of projects()"
+            draggable="true"
+            [class.dragging]="draggingId === p._id"
+            (dragstart)="onDragStart($event, p._id)"
+            (dragover)="onDragOver($event)"
+            (drop)="onDrop($event, p._id)"
+            (dragend)="onDragEnd()">
+            <td>{{ p.order }}</td>
+            <td>
+            <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
+            <strong>{{ p.title }}</strong>
+            </td>
+            <td><span class="badge">{{ p.category || 'N/A' }}</span></td>
+            <td><span class="status" [class.active]="p.featured">{{ p.featured ? 'Yes' : 'No' }}</span></td>
+            <td>
+            <div class="actions">
+                <button class="action-btn edit" (click)="editProject(p)">✏️</button>
+                <button class="action-btn delete" (click)="openDeleteConfirm(p._id)">🗑️</button>
+            </div>
+            </td>
+        </tr>
+        <tr *ngIf="projects().length === 0">
+            <td colspan="5" class="text-center py-4 text-muted">No projects found. Add one!</td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="showForm">
+    <div class="modal-card" data-lenis-prevent>
+    <div class="modal-header">
+        <h3>{{ editingId ? 'Edit Project' : 'New Project' }}</h3>
+        <button class="close-btn" (click)="closeForm()">×</button>
+    </div>
+    <form (ngSubmit)="saveProject()" #form="ngForm">
+        <div class="form-row">
+        <div class="form-group flex-1">
+            <label>Title *</label>
+            <input type="text" class="form-input" [(ngModel)]="formData.title" name="title" required>
+        </div>
+        <div class="form-group flex-1">
+            <label>Category</label>
+            <input type="text" class="form-input" [(ngModel)]="formData.category" name="category">
+        </div>
+        </div>
+        
+        <div class="form-group">
+        <label>Short Description</label>
+        <input type="text" class="form-input" [(ngModel)]="formData.shortDescription" name="shortDescription">
+        </div>
+        
+        <div class="form-group">
+        <label>Description *</label>
+        <textarea class="form-textarea" [(ngModel)]="formData.description" name="description" required rows="4"></textarea>
+        </div>
+        
+        <div class="form-group">
+        <label>Technologies (comma separated)</label>
+        <input type="text" class="form-input" [(ngModel)]="techString" name="techs" placeholder="Angular, Node, MongoDB">
+        </div>
+        
+        <div class="form-row">
+        <div class="form-group flex-1">
+            <label>Live URL</label>
+            <input type="url" class="form-input" [(ngModel)]="formData.liveUrl" name="liveUrl">
+        </div>
+        <div class="form-group flex-1">
+            <label>GitHub URL</label>
+            <input type="url" class="form-input" [(ngModel)]="formData.githubUrl" name="githubUrl">
+        </div>
+        </div>
+        
+        <div class="form-row">
+        <div class="form-group flex-1 checkbox-group">
+            <label>
+            <input type="checkbox" [(ngModel)]="formData.featured" name="featured"> Featured Project
+            </label>
+        </div>
+        <div class="form-group flex-1">
+            <label>Order</label>
+            <input type="number" class="form-input" [(ngModel)]="formData.order" name="order">
+        </div>
+        </div>
+        
+        <div class="modal-footer">
+        <button type="button" class="btn btn-outline" (click)="closeForm()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid || isSaving">
+            {{ isSaving ? 'Saving...' : 'Save Project' }}
+        </button>
+        </div>
+    </form>
+    </div>
+</div>
+
+<app-confirm-dialog
+  [isOpen]="isConfirmOpen"
+  title="Delete Project"
+  message="Are you sure you want to delete this project? This action cannot be undone."
+  (confirm)="confirmDelete()"
+  (cancel)="cancelDelete()">
+</app-confirm-dialog>

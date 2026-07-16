@@ -1,0 +1,12 @@
+<div class="confirm-overlay" *ngIf="isOpen">
+  <div class="confirm-dialog">
+    <div class="confirm-icon">⚠️</div>
+    <h3 class="confirm-title">{{ title }}</h3>
+    <p class="confirm-message">{{ message }}</p>
+    
+    <div class="confirm-actions">
+      <button class="btn-cancel" (click)="onCancel()">Cancel</button>
+      <button class="btn-confirm" (click)="onConfirm()">Delete</button>
+    </div>
+  </div>
+</div>

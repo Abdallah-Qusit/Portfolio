@@ -1,0 +1,68 @@
+ <div class="dashboard-wrapper">
+    <aside class="sidebar" [class.open]="isMobileOpen">
+    <div class="sidebar-header">
+        <div class="logo">Portfolio<span>.</span></div>
+        <button class="close-btn" (click)="toggleMobile()">×</button>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="group-title">General</div>
+        <a routerLink="/dashboard/overview" routerLinkActive="active">
+        <span class="nav-icon">📊</span> Overview
+        </a>
+        <a routerLink="/dashboard/visitors" routerLinkActive="active">
+        <span class="nav-icon">🌍</span> Visitors
+        </a>
+        <a routerLink="/dashboard/projects" routerLinkActive="active">
+        <span class="nav-icon">📁</span> Projects
+        </a>
+        <a routerLink="/dashboard/skills" routerLinkActive="active">
+        <span class="nav-icon">⚡</span> Skills
+        </a>
+        <a routerLink="/dashboard/experience" routerLinkActive="active">
+        <span class="nav-icon">💼</span> Experience
+        </a>
+        <a routerLink="/dashboard/education" routerLinkActive="active">
+        <span class="nav-icon">🎓</span> Education
+        </a>
+        <a routerLink="/dashboard/courses" routerLinkActive="active">
+        <span class="nav-icon">📜</span> Courses
+        </a>
+        <a routerLink="/dashboard/messages" routerLinkActive="active">
+        <span class="nav-icon">✉️</span> Messages
+        </a>
+        <div class="sidebar-group">
+        <div class="group-title">AI Assistant</div>
+        <a routerLink="/dashboard/ai-assistant/title-description" routerLinkActive="active">
+            <span class="nav-icon">✍️</span> Title & Description
+        </a>
+        <a routerLink="/dashboard/ai-assistant/recommend-projects" routerLinkActive="active">
+            <span class="nav-icon">💡</span> Project Ideas
+        </a>
+        <a routerLink="/dashboard/ai-assistant/recommend-skills" routerLinkActive="active">
+            <span class="nav-icon">🎯</span> Skill Recs
+        </a>
+        <a routerLink="/dashboard/ai-assistant/recommend-courses" routerLinkActive="active">
+            <span class="nav-icon">📚</span> Course Recs
+        </a>
+        <a routerLink="/dashboard/ai-assistant/improve-resume" routerLinkActive="active">
+            <span class="nav-icon">📄</span> Resume Review
+        </a>
+        </div>
+    </nav>
+    <div class="sidebar-footer">
+        <button (click)="logout()" class="logout-btn">🚪 Logout</button>
+    </div>
+    </aside>
+    
+    <main class="main-content">
+    <header class="topbar">
+        <button class="menu-btn" (click)="toggleMobile()">☰</button>
+        <div class="user-info">Admin Panel</div>
+    </header>
+    <div class="content-area">
+        <router-outlet></router-outlet>
+    </div>
+    </main>
+    
+    <div class="overlay" *ngIf="isMobileOpen" (click)="toggleMobile()"></div>
+</div>
